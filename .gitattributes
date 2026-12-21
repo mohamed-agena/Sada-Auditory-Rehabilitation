@@ -1,0 +1,7 @@
+* text=auto
+*.cmd text eol=crlf
+*.dart text eol=lf
+*.py text eol=lf
+*.wav binary
+*.png binary
+*.ttf binary

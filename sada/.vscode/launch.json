@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "صدى • شاشة موبايل داخل VS Code",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "python preview.py --quiet",
+      "cwd": "${workspaceFolder}",
+      "serverReadyAction": {
+        "action": "openIntegratedBrowser",
+        "pattern": "Sada: (http://127[.]0[.]0[.]1:8765/)",
+        "uriFormat": "%sphone.html"
+      }
+    },
+    {
+      "name": "صدى • Edge",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "edge",
+      "toolArgs": [
+        "--web-port=8766",
+        "--no-web-resources-cdn"
+      ]
+    }
+  ]
+}

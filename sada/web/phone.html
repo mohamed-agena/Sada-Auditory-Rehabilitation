@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صدى • معاينة الهاتف</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#204744,#112326 78%);height:100dvh;overflow:hidden}
+main{position:absolute;width:412px;height:866px;background:#11191c;border:2px solid #869698;border-radius:49px;padding:10px;box-shadow:0 20px 60px #0006,inset 0 0 0 3px #314649}
+section{border-radius:38px;overflow:hidden;background:#f3f7f6;height:100%}
+header{display:flex;justify-content:space-between;align-items:center;height:32px;padding:2px 26px 0;direction:ltr;color:#132e2d;font:600 13px Arial}
+header i{width:13px;height:13px;border-radius:50%;background:#11191c;position:absolute;left:calc(50% - 6px)}
+iframe{width:100%;height:calc(100% - 48px);border:0;display:block}
+footer{width:116px;height:4px;margin:5px auto;background:#17272b;border-radius:4px}
+</style>
+<main><section><header><time></time><i></i><svg width="46" height="14" fill="#132e2d"><path d="M0 12V9h3v3zm5 0V7h3v5zm5 0V4h3v8zm5 0V1h3v11z"/><rect x="24" y="2" width="20" height="10" rx="2" stroke="#132e2d" fill="none"/><rect x="26" y="4" width="15" height="6" rx="1"/></svg></header><iframe title="صدى" src="./" allow="autoplay; clipboard-write"></iframe><footer></footer></section></main>
+<script>
+function fit(){document.querySelector('main').style.transform='scale('+Math.min((innerWidth-18)/412,(innerHeight-22)/866,1.2)+')'}
+function clock(){document.querySelector('time').textContent=new Date().toTimeString().slice(0,5)}
+fit();clock();onresize=fit;setInterval(clock,15000)
+</script>
+</html>

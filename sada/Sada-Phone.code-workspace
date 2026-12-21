@@ -1,0 +1,13 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "flutterPhonePreview.port": 8767,
+    "flutterPhonePreview.device": "pixel7",
+    "flutterPhonePreview.enableRestProxy": false,
+    "flutterPhonePreview.autoReloadOnSave": true
+  }
+}

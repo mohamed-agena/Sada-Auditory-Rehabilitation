@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "صدى • تشغيل خدمة الحسابات",
+      "type": "process",
+      "command": "python",
+      "args": ["server/start.py"],
+      "problemMatcher": []
+    },
+    {
+      "label": "صدى • تشغيل العرض المحلي",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "preview.py"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
