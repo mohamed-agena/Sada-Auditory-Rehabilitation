@@ -97,4 +97,6 @@ See the [roadmap](ROADMAP.md) for review milestones and the [contribution guide]
 
 ## Licensing · الترخيص
 
-The bundled Tajawal font is distributed under the [SIL Open Font License](sada/assets/fonts/OFL.txt). Third-party packages retain their own licenses.
+كود صدى متاح بموجب [ترخيص MIT](LICENSE).
+
+Sada source code is available under the [MIT License](LICENSE). The bundled Tajawal font is distributed under the [SIL Open Font License](sada/assets/fonts/OFL.txt). Third-party packages retain their own licenses.

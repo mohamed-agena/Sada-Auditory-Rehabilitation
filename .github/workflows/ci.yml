@@ -41,3 +41,30 @@ jobs:
       - run: dart analyze lib test
       - run: flutter test
       - run: flutter build web --no-web-resources-cdn --no-wasm-dry-run --no-tree-shake-icons
+
+  preview:
+    name: Publish v0.1.0 preview
+    if: github.event_name == 'push' && github.repository == 'mohamed-agena/Sada-Auditory-Rehabilitation' && startsWith(github.event.head_commit.message, 'Release v0.1.0 -')
+    needs: [accounts, flutter]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Create the preview from the tested commit
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --prerelease --title 'صدى · Sada v0.1.0 — Local preview' --notes-file - <<'NOTES'
+          أول نسخة تجريبية محلية من صدى للعرض على البالغين ببيانات وهمية. تضم ألعابًا سمعية وتقارير للجلسات وربطًا بين ولي الأمر والأخصائي.
+
+          **Try the Arabic Flutter Web prototype** with six generated sounds, nine stages, participation rewards and linked local accounts.
+
+          Download the source archive and follow the [setup guide](https://github.com/mohamed-agena/Sada-Auditory-Rehabilitation/tree/v0.1.0#setup). No APK or hosted service is included.
+
+          Adult evaluation only. Use fictional data. The sounds are uncalibrated and the prototype has not been clinically validated.
+
+          [Roadmap](https://github.com/mohamed-agena/Sada-Auditory-Rehabilitation/blob/v0.1.0/ROADMAP.md) · [Contributing](https://github.com/mohamed-agena/Sada-Auditory-Rehabilitation/blob/v0.1.0/CONTRIBUTING.md)
+          NOTES
