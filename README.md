@@ -1,5 +1,10 @@
 # صدى | Sada
 
+[![Sada checks](https://github.com/mohamed-agena/Sada-Auditory-Rehabilitation/actions/workflows/ci.yml/badge.svg)](https://github.com/mohamed-agena/Sada-Auditory-Rehabilitation/actions/workflows/ci.yml)
+[**v0.1.0 · Local preview**](https://github.com/mohamed-agena/Sada-Auditory-Rehabilitation/releases/tag/v0.1.0)
+
+[التشغيل](#setup) · [English overview](#what-the-prototype-does) · [خطة التطوير / Roadmap](ROADMAP.md) · [المساهمة / Contributing](CONTRIBUTING.md) · [الإصدارات / Changelog](CHANGELOG.md)
+
 **تطبيق عربي لتجربة أنشطة الاكتشاف السمعي مع الأسرة والأخصائي**
 
 **Arabic auditory detection practice for families and specialists**
@@ -15,6 +20,14 @@ Flutter Web · Dart · Flask · SQLite · Local prototype
   <img src="docs/screenshots/flower1.png" width="30%" alt="لعبة حديقة الورد بعد تسجيل الملاحظة">
   <img src="docs/screenshots/profile.png" width="30%" alt="ملف افتراضي في لوحة الأخصائي">
 </p>
+
+## رحلة الجلسة
+
+| ١. الاستماع | ٢. الملاحظة | ٣. المكافأة | ٤. المتابعة |
+| --- | --- | --- | --- |
+| شغّل الصوت بعيدًا عن نظر الطفل | سجّل استجابة أو عدم استجابة أو ملاحظة غير مؤكدة | أكمل اللعبة بغض النظر عن النتيجة | راجع عدد المحاولات المؤكدة قبل قراءة النسبة |
+
+لو سجّلت استجابة مرة وعدم استجابة مرة وملاحظة غير مؤكدة مرة، تظهر النسبة ٥٠٪ من محاولتين مؤكدتين. تظهر شرطة لو مفيش محاولات مؤكدة.
 
 ## جرّب صدى
 
@@ -38,6 +51,8 @@ The response rate uses confirmed observations only. For example, one observed re
 
 <a id="setup"></a>
 ## Local setup
+
+للتشغيل على ويندوز، ثبّت Flutter 3.47.8 وPython 3.11 أو أحدث. افتح PowerShell من المجلد الرئيسي ونفّذ الأوامر التالية، ثم افتح [معاينة الهاتف](http://127.0.0.1:8789/phone.html). اترك نافذة التشغيل مفتوحة.
 
 The verified target is Flutter Web on Windows. Use a Flutter SDK with Dart 3.13.7 or a compatible newer Dart 3 release, Python 3.11+ and a modern browser. Run these PowerShell commands **from the repository root** after cloning.
 
@@ -69,10 +84,17 @@ flutter test
 .\.venv\Scripts\python.exe -m unittest discover -s server
 ```
 
-## Roadmap
+## Development · التطوير
 
-- [ ] Review the sounds, session flow and report language with a specialist.
-- [ ] Test accessibility and playback on physical Android devices.
-- [ ] Design consent, retention, account recovery and identity verification before hosted deployment.
+See the [roadmap](ROADMAP.md) for review milestones and the [contribution guide](CONTRIBUTING.md) to report a problem or propose a change. GitHub Actions runs the account tests, Dart analysis, Flutter tests and a web build on pull requests and pushes to main.
 
-The bundled Tajawal font is distributed under the [SIL Open Font License](sada/assets/fonts/OFL.txt).
+| Path | Purpose |
+| --- | --- |
+| [sada/lib](sada/lib) | Arabic interface, activities, reports and local state |
+| [sada/server](sada/server) | Local Flask API and SQLite account storage |
+| [sada/test](sada/test) | Flutter regression tests |
+| [outputs/sound-library.csv](outputs/sound-library.csv) | Planning sheet for audio sources and licensing |
+
+## Licensing · الترخيص
+
+The bundled Tajawal font is distributed under the [SIL Open Font License](sada/assets/fonts/OFL.txt). Third-party packages retain their own licenses.
